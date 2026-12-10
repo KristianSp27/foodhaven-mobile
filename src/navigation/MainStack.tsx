@@ -10,7 +10,6 @@ import { colors } from '../theme';
 
 const Stack = createNativeStackNavigator<MainStackParamList>();
 
-/** Navigator #2 - the app itself (only mounted while a user is logged in). */
 export function MainStack() {
   return (
     <Stack.Navigator screenOptions={{ headerTintColor: colors.primary, headerTitleStyle: { color: colors.text } }}>

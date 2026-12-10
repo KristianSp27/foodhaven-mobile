@@ -14,7 +14,6 @@ import { Profile } from '../types';
 type AuthContextValue = {
   user: User | null;
   profile: Profile | null;
-  /** true until Firebase has restored (or not) the saved session on app start */
   initializing: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (data: { name: string; email: string; password: string; address: string }) => Promise<void>;
@@ -42,7 +41,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [initializing, setInitializing] = useState(true);
 
-  // Firebase restores the persisted session here -> automatic login after restart.
   useEffect(() => {
     return onAuthStateChanged(auth, async (u) => {
       setUser(u);

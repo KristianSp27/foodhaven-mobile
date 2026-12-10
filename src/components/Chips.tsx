@@ -6,7 +6,6 @@ type Props = {
   options: string[];
   selected: string[];
   onToggle: (value: string) => void;
-  /** Horizontal scrolling row (filters) instead of wrapping (form picker) */
   scroll?: boolean;
   renderLabel?: (value: string) => string;
 };

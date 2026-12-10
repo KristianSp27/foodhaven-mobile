@@ -5,7 +5,6 @@ export type Food = {
   cookTime: string;
   tags: string[];
   origins: string[];
-  /** "asset:food-1" (bundled image), a data: URI (picked photo) or an https URL */
   imageUrl: string;
   stars: number;
   favorite: boolean;
@@ -47,7 +46,6 @@ export type Profile = {
   name: string;
   email: string;
   address: string;
-  /** data: URI of the profile photo */
   photo: string;
   isAdmin: boolean;
 };

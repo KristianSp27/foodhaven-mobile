@@ -5,17 +5,12 @@ import { colors } from '../theme';
 
 type Props = {
   children: React.ReactNode;
-  /** Use ['top','bottom'] on screens without a navigation header. */
   edges?: Edge[];
   contentStyle?: StyleProp<ViewStyle>;
-  /** Extra offset when a navigation header sits above the screen (iOS). */
   keyboardOffset?: number;
 };
 
-/**
- * Safe-area aware screen whose content scrolls and lifts above the keyboard,
- * so the active input is never covered.
- */
+
 export function FormScreen({ children, edges = ['bottom', 'left', 'right'], contentStyle, keyboardOffset = 0 }: Props) {
   return (
     <SafeAreaView style={styles.safe} edges={edges}>

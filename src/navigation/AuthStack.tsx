@@ -6,7 +6,6 @@ import { RegisterScreen } from '../screens/RegisterScreen';
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
 
-/** Navigator #1 - the only screens a logged-out user can reach. */
 export function AuthStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>

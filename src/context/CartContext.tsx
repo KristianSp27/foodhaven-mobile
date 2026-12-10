@@ -21,7 +21,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
 
-  // Load this user's cart (the cart is a per-device convenience, not server data).
   useEffect(() => {
     let cancelled = false;
     setItems([]);
