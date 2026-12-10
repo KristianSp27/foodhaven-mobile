@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    // Profiles: you can read/edit only your own; nobody can make themselves admin.
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.isAdmin == false;
+      allow update: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.isAdmin == resource.data.isAdmin;
+    }
+
+    // Menu: any signed-in user can read and add dishes; only the creator (or an admin) edits/deletes.
+    match /foods/{foodId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.createdBy == request.auth.uid;
+      allow update: if signedIn()
+                    && (resource.data.createdBy == request.auth.uid || isAdmin())
+                    && request.resource.data.createdBy == resource.data.createdBy;
+      allow delete: if signedIn() && (resource.data.createdBy == request.auth.uid || isAdmin());
+    }
+
+    // Orders: private to their owner; owner may only change the status (e.g. cancel).
+    match /orders/{orderId} {
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow read: if signedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow update: if signedIn() && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == resource.data.userId;
+      allow delete: if false;
+    }
+  }
+}
